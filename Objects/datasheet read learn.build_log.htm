@@ -1,0 +1,636 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: µVision V5.39.0.0
+Copyright (C) 2023 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: de ee
+ee
+User-based license: Keil MDK Community (non-commercial free of charge)
+Valid until: Jun 1 2033. Cached until: Feb 14 2026
+ 
+Tool Versions:
+Toolchain:       Keil MDK Community (non-commercial free of charge  Version: 5.39.0.0
+Toolchain Path:  C:\Keil_v5\ARM\ARMCLANG\Bin
+C Compiler:      ArmClang.exe V6.21
+Assembler:       Armasm.exe V6.21
+Linker/Locator:  ArmLink.exe V6.21
+Library Manager: ArmAr.exe V6.21
+Hex Converter:   FromElf.exe V6.21
+CPU DLL:         SARMCM3.DLL V5.39.0.0
+Dialog DLL:      DARMCM1.DLL V1.19.6.0
+Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.2.0.0
+Dialog DLL:      TARMCM1.DLL V1.14.6.0
+ 
+<h2>Project:</h2>
+E:\PID_Controlled_Fan_Speed\datasheet read learn.uvprojx
+Project File Date:  01/29/2026
+
+<h2>Output:</h2>
+*** Using Compiler 'V6.21', folder: 'C:\Keil_v5\ARM\ARMCLANG\Bin'
+Rebuild target 'stm32g030f6p6'
+compiling gpio.c...
+IIrlpf.c(7): warning: padding struct 'struct lpf_t' with 3 bytes to align 'Input' [-Wpadded]
+    7 |   int32_t  Input ;
+      |            ^
+IIrlpf.c(13): warning: no previous prototype for function 'LPF_Struct_Init' [-Wmissing-prototypes]
+   13 | void LPF_Struct_Init(void){
+      |      ^
+IIrlpf.c(13): note: declare 'static' if the function is not intended to be used outside of this translation unit
+   13 | void LPF_Struct_Init(void){
+      | ^
+      | static 
+IIrlpf.c(21): warning: no previous prototype for function 'LPF_Set_Alpha' [-Wmissing-prototypes]
+   21 | void LPF_Set_Alpha(uint8_t lpf_index, uint8_t val){
+      |      ^
+IIrlpf.c(21): note: declare 'static' if the function is not intended to be used outside of this translation unit
+   21 | void LPF_Set_Alpha(uint8_t lpf_index, uint8_t val){
+      | ^
+      | static 
+IIrlpf.c(25): warning: no previous prototype for function 'LPF_Get_Alpha' [-Wmissing-prototypes]
+   25 | uint8_t LPF_Get_Alpha(uint8_t lpf_index){
+      |         ^
+IIrlpf.c(25): note: declare 'static' if the function is not intended to be used outside of this translation unit
+   25 | uint8_t LPF_Get_Alpha(uint8_t lpf_index){
+      | ^
+      | static 
+IIrlpf.c(32): warning: mixing declarations and code is incompatible with standards before C99 [-Wdeclaration-after-statement]
+   32 |   int32_t tmp2=(100 - LPF_Get_Alpha(lpf_index));
+      |           ^
+IIrlpf.c(29): warning: no previous prototype for function 'LPF_Get_Filtered_Value' [-Wmissing-prototypes]
+   29 | int32_t LPF_Get_Filtered_Value(uint8_t lpf_index, int32_t val){
+      |         ^
+IIrlpf.c(29): note: declare 'static' if the function is not intended to be used outside of this translation unit
+   29 | int32_t LPF_Get_Filtered_Value(uint8_t lpf_index, int32_t val){
+      | ^
+      | static 
+IIrlpf.c(39): warning: no previous prototype for function 'LPF_Init' [-Wmissing-prototypes]
+   39 | void LPF_Init(void){
+      |      ^
+IIrlpf.c(39): note: declare 'static' if the function is not intended to be used outside of this translation unit
+   39 | void LPF_Init(void){
+      | ^
+      | static 
+IIrlpf.c(11): warning: no previous extern declaration for non-static variable 'LPF' [-Wmissing-variable-declarations]
+   11 | lpf_t LPF[NUMBER_OF_LPF];
+      |       ^
+IIrlpf.c(11): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+   11 | lpf_t LPF[NUMBER_OF_LPF];
+      | ^
+IIrlpf.c(15): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   15 |     LPF[i].Alpha = 0;
+      |     ^~~
+IIrlpf.c(16): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   16 |     LPF[i].Input = 0;
+      |     ^~~
+IIrlpf.c(17): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   17 |         LPF[i].Output = 0;
+      |         ^~~
+IIrlpf.c(22): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   22 |   LPF[lpf_index].Alpha = val;
+      |   ^~~
+IIrlpf.c(26): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   26 |   return LPF[lpf_index].Alpha;
+      |          ^~~
+IIrlpf.c(33): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   33 |   tmp2*=LPF[lpf_index].Output ;
+      |         ^~~
+IIrlpf.c(34): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   34 |         LPF[lpf_index].Output = tmp1 + tmp2;
+      |         ^~~
+IIrlpf.c(35): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   35 |         LPF[lpf_index].Output/= 100;
+      |         ^~~
+IIrlpf.c(36): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   36 |   return LPF[lpf_index].Output;
+      |          ^~~
+17 warnings generated.
+compiling IIrlpf.c...
+RTE/Device/STM32G030F6Px/system_stm32g0xx.c(286): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  286 |   tmp = AHBPrescTable[((RCC->CFGR & RCC_CFGR_HPRE) >> RCC_CFGR_HPRE_Pos)];
+      |         ^~~~~~~~~~~~~
+1 warning generated.
+compiling system_stm32g0xx.c...
+assembling startup_stm32g030xx.s...
+main.c(5): warning: In file included from...
+./IIrlpf.h(7): warning: no newline at end of file [-Wnewline-eof]
+    7 | void    LPF_Init(void);
+      |                        ^
+main.c(6): warning: In file included from...
+./Timebase.h(251): warning: no newline at end of file [-Wnewline-eof]
+  251 | void     Timebase_LP_ISR_Executables(void);
+      |                                            ^
+main.c(10): warning: no previous extern declaration for non-static variable 'adc_value' [-Wmissing-variable-declarations]
+   10 | volatile uint16_t adc_value[2] = {0},adc_buff = 0, adc_index = 0;
+      |                   ^
+main.c(10): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+   10 | volatile uint16_t adc_value[2] = {0},adc_buff = 0, adc_index = 0;
+      |          ^
+main.c(10): warning: no previous extern declaration for non-static variable 'adc_buff' [-Wmissing-variable-declarations]
+   10 | volatile uint16_t adc_value[2] = {0},adc_buff = 0, adc_index = 0;
+      |                                      ^
+main.c(10): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+   10 | volatile uint16_t adc_value[2] = {0},adc_buff = 0, adc_index = 0;
+      |          ^
+main.c(10): warning: no previous extern declaration for non-static variable 'adc_index' [-Wmissing-variable-declarations]
+   10 | volatile uint16_t adc_value[2] = {0},adc_buff = 0, adc_index = 0;
+      |                                                    ^
+main.c(10): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+   10 | volatile uint16_t adc_value[2] = {0},adc_buff = 0, adc_index = 0;
+      |          ^
+main.c(13): warning: no previous extern declaration for non-static variable 'uart_tx_busy' [-Wmissing-variable-declarations]
+   13 | uint8_t uart_tx_busy = 0;
+      |         ^
+main.c(13): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+   13 | uint8_t uart_tx_busy = 0;
+      | ^
+main.c(15): warning: no previous prototype for function 'delay_ms' [-Wmissing-prototypes]
+   15 | void delay_ms(uint32_t ms)
+      |      ^
+main.c(15): note: declare 'static' if the function is not intended to be used outside of this translation unit
+   15 | void delay_ms(uint32_t ms)
+      | ^
+      | static 
+main.c(46): warning: invalid UTF-8 in comment [-Winvalid-utf8]
+   46 |                 FLASH->ACR |= FLASH_ACR_LATENCY_2;  // 48<96>64 MHz ? 2 WS
+      |                                                          ^
+main.c(29): warning: no previous prototype for function 'RCC_Clock_Config' [-Wmissing-prototypes]
+   29 | void RCC_Clock_Config(void){
+      |      ^
+main.c(29): note: declare 'static' if the function is not intended to be used outside of this translation unit
+   29 | void RCC_Clock_Config(void){
+      | ^
+      | static 
+main.c(55): warning: no previous prototype for function 'UART2_Init' [-Wmissing-prototypes]
+   55 | void UART2_Init(void){
+      |      ^
+main.c(55): note: declare 'static' if the function is not intended to be used outside of this translation unit
+   55 | void UART2_Init(void){
+      | ^
+      | static 
+main.c(70): warning: while loop has empty body [-Wempty-body]
+   70 |                 while(!(USART2->ISR & USART_ISR_TXE_TXFNF));
+      |                                                            ^
+main.c(70): note: put the semicolon on a separate line to silence this warning
+main.c(69): warning: no previous prototype for function 'UART2_Send_Byte' [-Wmissing-prototypes]
+   69 | void UART2_Send_Byte(uint8_t c){
+      |      ^
+main.c(69): note: declare 'static' if the function is not intended to be used outside of this translation unit
+   69 | void UART2_Send_Byte(uint8_t c){
+      | ^
+      | static 
+main.c(91): warning: implicit conversion changes signedness: 'int' to 'char' [-Wsign-conversion]
+   91 |         buf[i++] = (num % 10) + '0';
+      |                  ~ ~~~~~~~~~~~^~~~~
+main.c(75): warning: no previous prototype for function 'UART2_Send_Number' [-Wmissing-prototypes]
+   75 | void UART2_Send_Number(int32_t num)
+      |      ^
+main.c(75): note: declare 'static' if the function is not intended to be used outside of this translation unit
+   75 | void UART2_Send_Number(int32_t num)
+      | ^
+      | static 
+main.c(100): warning: no previous prototype for function 'ADC_Init' [-Wmissing-prototypes]
+  100 | void ADC_Init(void){
+      |      ^
+main.c(100): note: declare 'static' if the function is not intended to be used outside of this translation unit
+  100 | void ADC_Init(void){
+      | ^
+      | static 
+main.c(151): warning: implicit conversion loses integer precision: 'volatile uint32_t' (aka 'volatile unsigned int') to 'uint16_t' (aka 'unsigned short') [-Wimplicit-int-conversion]
+  151 |     return ADC1->DR;
+      |     ~~~~~~ ~~~~~~^~
+main.c(146): warning: no previous prototype for function 'ADC_Read' [-Wmissing-prototypes]
+  146 | uint16_t ADC_Read(void){
+      |          ^
+main.c(146): note: declare 'static' if the function is not intended to be used outside of this translation unit
+  146 | uint16_t ADC_Read(void){
+      | ^
+      | static 
+main.c(156): warning: no previous prototype for function 'UART_DMA_Init' [-Wmissing-prototypes]
+  156 | void UART_DMA_Init(void){
+      |      ^
+main.c(156): note: declare 'static' if the function is not intended to be used outside of this translation unit
+  156 | void UART_DMA_Init(void){
+      | ^
+      | static 
+main.c(180): warning: no previous prototype for function 'UART_DMA_Tx_String' [-Wmissing-prototypes]
+  180 | int8_t UART_DMA_Tx_String(uint8_t *data, uint16_t len){
+      |        ^
+main.c(180): note: declare 'static' if the function is not intended to be used outside of this translation unit
+  180 | int8_t UART_DMA_Tx_String(uint8_t *data, uint16_t len){
+      | ^
+      | static 
+main.c(201): warning: initializing 'uint8_t *' (aka 'unsigned char *') with an expression of type 'char *' converts between pointers to integer types where one is of the unique plain 'char' type and the other is not [-Wpointer-sign]
+  201 |     uint8_t *p = &buf[11];        // start from end
+      |              ^   ~~~~~~~~
+main.c(222): warning: implicit conversion changes signedness: 'int' to 'uint8_t' (aka 'unsigned char') [-Wsign-conversion]
+  222 |         *--p = (num % 10) + '0';
+      |              ~ ~~~~~~~~~~~^~~~~
+main.c(198): warning: no previous prototype for function 'UART_DMA_Tx_Number' [-Wmissing-prototypes]
+  198 | void UART_DMA_Tx_Number(int32_t num)
+      |      ^
+main.c(198): note: declare 'static' if the function is not intended to be used outside of this translation unit
+  198 | void UART_DMA_Tx_Number(int32_t num)
+      | ^
+      | static 
+main.c(238): warning: no previous prototype for function 'DMA_Init' [-Wmissing-prototypes]
+  238 | void DMA_Init(void){
+      |      ^
+main.c(238): note: declare 'static' if the function is not intended to be used outside of this translation unit
+  238 | void DMA_Init(void){
+      | ^
+      | static 
+main.c(272): warning: implicit conversion changes signedness: 'int' to 'uint32_t' (aka 'unsigned int') [-Wsign-conversion]
+  272 |     GPIOA->AFR[0] &= ~(0xF << (4 * 4));
+      |                   ~~ ^~~~~~~~~~~~~~~~~
+main.c(263): warning: no previous prototype for function 'PWM_Init' [-Wmissing-prototypes]
+  263 | void PWM_Init(void){
+      |      ^
+main.c(263): note: declare 'static' if the function is not intended to be used outside of this translation unit
+  263 | void PWM_Init(void){
+      | ^
+      | static 
+main.c(318): warning: mixing declarations and code is incompatible with standards before C99 [-Wdeclaration-after-statement]
+  318 |     uint32_t arr = (timer_clk / (psc * pwm_freq_hz)) - 1;
+      |              ^
+main.c(308): warning: no previous prototype for function 'PWM_Set_Parameter' [-Wmissing-prototypes]
+  308 | void PWM_Set_Parameter(uint32_t pwm_freq_hz, uint32_t duty_percent)
+      |      ^
+main.c(308): note: declare 'static' if the function is not intended to be used outside of this translation unit
+  308 | void PWM_Set_Parameter(uint32_t pwm_freq_hz, uint32_t duty_percent)
+      | ^
+      | static 
+main.c(330): warning: no previous extern declaration for non-static variable 'last_capture' [-Wmissing-variable-declarations]
+  330 | volatile uint32_t last_capture = 0;
+      |                   ^
+main.c(330): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+  330 | volatile uint32_t last_capture = 0;
+      |          ^
+main.c(331): warning: no previous extern declaration for non-static variable 'period_ticks' [-Wmissing-variable-declarations]
+  331 | volatile uint32_t period_ticks = 0;
+      |                   ^
+main.c(331): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+  331 | volatile uint32_t period_ticks = 0;
+      |          ^
+main.c(332): warning: no previous extern declaration for non-static variable 'capture_done' [-Wmissing-variable-declarations]
+  332 | volatile uint8_t  capture_done = 0;
+      |                   ^
+main.c(332): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+  332 | volatile uint8_t  capture_done = 0;
+      |          ^
+main.c(338): warning: implicit conversion changes signedness: 'int' to 'uint32_t' (aka 'unsigned int') [-Wsign-conversion]
+  338 |         GPIOA->AFR[0] &= ~(0xF << (6 * 4));
+      |                       ~~ ^~~~~~~~~~~~~~~~~
+main.c(334): warning: no previous prototype for function 'Input_Capture_Init' [-Wmissing-prototypes]
+  334 | void Input_Capture_Init(void){
+      |      ^
+main.c(334): note: declare 'static' if the function is not intended to be used outside of this translation unit
+  334 | void Input_Capture_Init(void){
+      | ^
+      | static 
+main.c(380): warning: implicit conversion from 'volatile uint32_t' (aka 'volatile unsigned int') to 'float' may lose precision [-Wimplicit-int-float-conversion]
+  380 |     return 1000000.0f / period_ticks;
+      |                       ~ ^~~~~~~~~~~~
+main.c(374): warning: no previous prototype for function 'Get_Frequency_Hz' [-Wmissing-prototypes]
+  374 | float Get_Frequency_Hz(void)
+      |       ^
+main.c(374): note: declare 'static' if the function is not intended to be used outside of this translation unit
+  374 | float Get_Frequency_Hz(void)
+      | ^
+      | static 
+main.c(384): warning: no previous extern declaration for non-static variable 'Kp' [-Wmissing-variable-declarations]
+  384 | float Kp = 10;
+      |       ^
+main.c(384): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+  384 | float Kp = 10;
+      | ^
+main.c(385): warning: implicit conversion loses floating-point precision: 'double' to 'float' [-Wimplicit-float-conversion]
+  385 | float Ki = 0.06;
+      |       ~~   ^~~~
+main.c(385): warning: no previous extern declaration for non-static variable 'Ki' [-Wmissing-variable-declarations]
+  385 | float Ki = 0.06;
+      |       ^
+main.c(385): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+  385 | float Ki = 0.06;
+      | ^
+main.c(386): warning: no previous extern declaration for non-static variable 'Kd' [-Wmissing-variable-declarations]
+  386 | float Kd = .5;
+      |       ^
+main.c(386): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+  386 | float Kd = .5;
+      | ^
+main.c(421): warning: implicit conversion changes signedness: 'int32_t' (aka 'int') to 'uint32_t' (aka 'unsigned int') [-Wsign-conversion]
+  421 |                 uint32_t adc_filtered_0 = LPF_Get_Filtered_Value(0, adc_raw_0);
+      |                          ~~~~~~~~~~~~~~   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.c(421): warning: implicit conversion changes signedness: 'uint32_t' (aka 'unsigned int') to 'int32_t' (aka 'int') [-Wsign-conversion]
+  421 |                 uint32_t adc_filtered_0 = LPF_Get_Filtered_Value(0, adc_raw_0);
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~    ^~~~~~~~~
+main.c(423): warning: implicit conversion changes signedness: 'int32_t' (aka 'int') to 'uint32_t' (aka 'unsigned int') [-Wsign-conversion]
+  423 |                 uint32_t adc_filtered_1 = LPF_Get_Filtered_Value(1, adc_raw_1);
+      |                          ~~~~~~~~~~~~~~   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+main.c(423): warning: implicit conversion changes signedness: 'uint32_t' (aka 'unsigned int') to 'int32_t' (aka 'int') [-Wsign-conversion]
+  423 |                 uint32_t adc_filtered_1 = LPF_Get_Filtered_Value(1, adc_raw_1);
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~    ^~~~~~~~~
+main.c(431): warning: implicit conversion turns floating-point number into integer: 'float' to 'uint32_t' (aka 'unsigned int') [-Wfloat-conversion]
+  431 |                                 f = Get_Frequency_Hz();
+      |                                   ~ ^~~~~~~~~~~~~~~~~~
+main.c(455): warning: implicit conversion changes signedness: 'int32_t' (aka 'int') to 'uint32_t' (aka 'unsigned int') [-Wsign-conversion]
+  455 |                                 duty += delta;
+      |                                      ~~ ^~~~~
+main.c(472): warning: implicit conversion loses integer precision: 'unsigned int' to 'uint16_t' (aka 'unsigned short') [-Wimplicit-int-conversion]
+  472 |                                 UART_DMA_Tx_String((uint8_t*)buffer, strlen(buffer));
+      |                                 ~~~~~~~~~~~~~~~~~~                   ^~~~~~~~~~~~~~
+main.c(420): warning: mixing declarations and code is incompatible with standards before C99 [-Wdeclaration-after-statement]
+  420 |                 uint32_t adc_raw_0 = adc_value[0];
+      |                          ^
+main.c(421): warning: unused variable 'adc_filtered_0' [-Wunused-variable]
+  421 |                 uint32_t adc_filtered_0 = LPF_Get_Filtered_Value(0, adc_raw_0);
+      |                          ^~~~~~~~~~~~~~
+main.c(423): warning: unused variable 'adc_filtered_1' [-Wunused-variable]
+  423 |                 uint32_t adc_filtered_1 = LPF_Get_Filtered_Value(1, adc_raw_1);
+      |                          ^~~~~~~~~~~~~~
+main.c(407): warning: mixing declarations and code is incompatible with standards before C99 [-Wdeclaration-after-statement]
+  407 |         char buffer[80];
+      |              ^
+main.c(483): warning: implicit conversion loses integer precision: 'volatile uint32_t' (aka 'volatile unsigned int') to 'uint16_t' (aka 'unsigned short') [-Wimplicit-int-conversion]
+  483 |         uint16_t val = ADC1->DR;   // MUST read DR to clear EOC
+      |                  ~~~   ~~~~~~^~
+main.c(479): warning: no previous prototype for function 'ADC1_IRQHandler' [-Wmissing-prototypes]
+  479 | void ADC1_IRQHandler(void)
+      |      ^
+main.c(479): note: declare 'static' if the function is not intended to be used outside of this translation unit
+  479 | void ADC1_IRQHandler(void)
+      | ^
+      | static 
+main.c(494): warning: no previous prototype for function 'DMA1_Channel2_3_IRQHandler' [-Wmissing-prototypes]
+  494 | void DMA1_Channel2_3_IRQHandler(void){
+      |      ^
+main.c(494): note: declare 'static' if the function is not intended to be used outside of this translation unit
+  494 | void DMA1_Channel2_3_IRQHandler(void){
+      | ^
+      | static 
+main.c(511): warning: mixing declarations and code is incompatible with standards before C99 [-Wdeclaration-after-statement]
+  511 |                 uint32_t capture = TIM3->CCR1;
+      |                          ^
+main.c(506): warning: no previous prototype for function 'TIM3_IRQHandler' [-Wmissing-prototypes]
+  506 | void TIM3_IRQHandler(void){
+      |      ^
+main.c(506): note: declare 'static' if the function is not intended to be used outside of this translation unit
+  506 | void TIM3_IRQHandler(void){
+      | ^
+      | static 
+main.c(11): warning: no previous extern declaration for non-static variable 'uart_tx_buff' [-Wmissing-variable-declarations]
+   11 | volatile uint8_t uart_tx_buff[tx_buffer_size];
+      |                  ^
+main.c(11): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+   11 | volatile uint8_t uart_tx_buff[tx_buffer_size];
+      |          ^
+main.c(91): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   91 |         buf[i++] = (num % 10) + '0';
+      |         ^~~
+main.c(96): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+   96 |         UART2_Send_Byte(buf[i]);
+      |                         ^~~
+main.c(187): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  187 |                 uart_tx_buff[i] = data[i];
+      |                 ^~~~~~~~~~~~
+main.c(187): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  187 |                 uart_tx_buff[i] = data[i];
+      |                                   ^~~~
+main.c(201): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  201 |     uint8_t *p = &buf[11];        // start from end
+      |                   ^~~
+main.c(222): warning: unsafe pointer arithmetic [-Wunsafe-buffer-usage]
+  222 |         *--p = (num % 10) + '0';
+      |            ^
+main.c(229): warning: unsafe pointer arithmetic [-Wunsafe-buffer-usage]
+  229 |         *--p = '-';
+      |            ^
+main.c(422): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  422 |                 uint32_t adc_raw_1 = adc_value[1];
+      |                                      ^~~~~~~~~
+main.c(485): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  485 |         adc_value[adc_index] = val;
+      |         ^~~~~~~~~
+64 warnings generated.
+compiling main.c...
+Timebase.c(2): warning: In file included from...
+./Timebase.h(251): warning: no newline at end of file [-Wnewline-eof]
+  251 | void     Timebase_LP_ISR_Executables(void);
+      |                                            ^
+Timebase.c(47): warning: anonymous structs are a C11 extension [-Wc11-extensions]
+   47 |   struct {
+      |   ^
+Timebase.c(47): warning: padding size of 'struct (anonymous at Timebase.c:47:3)' with 3 bits to alignment boundary [-Wpadded]
+Timebase.c(90): warning: padding struct 'struct timebase_downcounter_ss_t' with 3 bytes to align 'EndValueSec' [-Wpadded]
+   90 |   int32_t                 EndValueSec        ;
+      |                           ^
+Timebase.c(104): warning: padding struct 'struct timebase_downcounter_t' with 3 bytes to align 'EndValue' [-Wpadded]
+  104 |   int32_t                   EndValue         ;
+      |                             ^
+Timebase.c(23): warning: padding struct 'struct timebase_time_t' with 2 bytes to align 'LastSample' [-Wpadded]
+   23 |   volatile int32_t         LastSample         ;
+      |                            ^
+Timebase.c(25): warning: padding struct 'struct timebase_time_t' with 2 bytes to align 'Seconds' [-Wpadded]
+   25 |   volatile int32_t         Seconds            ;
+      |                            ^
+Timebase.c(27): warning: padding struct 'struct timebase_time_t' with 2 bytes to align 'SubSecondsUpTime' [-Wpadded]
+   27 |         volatile uint32_t        SubSecondsUpTime   ;
+      |                                  ^
+Timebase.c(32): warning: padding struct 'struct timebase_time_t' with 3 bytes to align 'StartTimeSeconds' [-Wpadded]
+   32 |   int32_t                  StartTimeSeconds   ;
+      |                            ^
+Timebase.c(21): warning: padding size of 'struct timebase_time_t' with 3 bytes to alignment boundary [-Wpadded]
+   21 | typedef struct timebase_time_t{
+      |                ^
+Timebase.c(124): warning: padding struct 'struct timebase_t' with 2 bytes to align 'Time' [-Wpadded]
+  124 |   timebase_time_t        Time                ;
+      |                          ^
+Timebase.c(140): warning: padding struct 'struct timebase_t' with 3 bytes to align 'DownCounterSS' [-Wpadded]
+  140 |   timebase_downcounter_ss_t DownCounterSS[TIMEBASE_DOWNCOUNTER_SUBSECONDS] ;
+      |                             ^
+Timebase.c(371): warning: no previous prototype for function 'TIM17_IRQHandler' [-Wmissing-prototypes]
+  371 | void TIM17_IRQHandler(void){
+      |      ^
+Timebase.c(371): note: declare 'static' if the function is not intended to be used outside of this translation unit
+  371 | void TIM17_IRQHandler(void){
+      | ^
+      | static 
+Timebase.c(2202): warning: no newline at end of file [-Wnewline-eof]
+ 2202 | /********************************Common Functions End*******************************/
+      |                                                                                      ^
+Timebase.c(191): warning: no previous extern declaration for non-static variable 'Timebase_type' [-Wmissing-variable-declarations]
+  191 | timebase_t Timebase_type;
+      |            ^
+Timebase.c(191): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+  191 | timebase_t Timebase_type;
+      | ^
+Timebase.c(192): warning: no previous extern declaration for non-static variable 'Timebase' [-Wmissing-variable-declarations]
+  192 | timebase_t *Timebase;
+      |             ^
+Timebase.c(192): note: declare 'static' if the variable is not intended to be used outside of this translation unit
+  192 | timebase_t *Timebase;
+      | ^
+Timebase.c(263): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  263 |     Timebase->DownCounter[i].Status.StatusByte = 0; 
+      |     ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(264): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  264 |     Timebase->DownCounter[i].EndValue = 0;
+      |     ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(265): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  265 |     Timebase->DownCounter[i].Value = 0;
+      |     ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(266): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  266 |     Timebase->DownCounter[i].PeriodValue = 0;
+      |     ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(267): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  267 |           Timebase->DownCounter[i].ReloadValue = 0;
+      |           ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(273): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  273 |     Timebase->DownCounterSS[i].Status.StatusByte = 0; 
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(274): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  274 |     Timebase->DownCounterSS[i].EndValueSec = 0;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(275): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  275 |           Timebase->DownCounterSS[i].EndValueSubSec = 0;
+      |           ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(276): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  276 |     Timebase->DownCounterSS[i].Value = 0;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(277): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  277 |     Timebase->DownCounterSS[i].PeriodValue = 0;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(278): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+  278 |           Timebase->DownCounterSS[i].ReloadValue = 0;
+      |           ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1366): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1366 |   return Timebase->DownCounterSS[window].Status.Value;
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1371): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1371 |   Timebase->DownCounterSS[window].Status.Value = value;
+      |   ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1376): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1376 |   return Timebase->DownCounterSS[window].Value;
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1381): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1381 |   Timebase->DownCounterSS[window].Value = value;
+      |   ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1386): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1386 |   return Timebase->DownCounterSS[window].EndValueSec;
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1391): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1391 |   return Timebase->DownCounterSS[window].EndValueSubSec;
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1396): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1396 |   Timebase->DownCounterSS[window].EndValueSec = value;
+      |   ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1401): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1401 |   Timebase->DownCounterSS[window].EndValueSubSec = value;
+      |   ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1406): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1406 |   return Timebase->DownCounterSS[window].PeriodValue;
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1412): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1412 |     Timebase->DownCounterSS[window].PeriodValue = 0;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1414): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1414 |     Timebase->DownCounterSS[window].PeriodValue = value;
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1420): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1420 |   return Timebase->DownCounterSS[window].Status.PeriodFlag;
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1425): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1425 |   Timebase->DownCounterSS[window].Status.PeriodFlag = FLAG_STATE_SET;
+      |   ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1430): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1430 |   Timebase->DownCounterSS[window].Status.PeriodFlag = FLAG_STATE_RESET;
+      |   ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1434): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1434 |   return Timebase->DownCounterSS[window].ReloadValue;
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1438): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1438 |   Timebase->DownCounterSS[window].ReloadValue = value;
+      |   ^~~~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1629): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1629 |   return Timebase->DownCounter[window].Status.Value;
+      |          ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1634): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1634 |   Timebase->DownCounter[window].Status.Value = value;
+      |   ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1639): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1639 |   return Timebase->DownCounter[window].Value;
+      |          ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1644): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1644 |   Timebase->DownCounter[window].Value = value;
+      |   ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1649): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1649 |   return Timebase->DownCounter[window].EndValue;
+      |          ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1654): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1654 |   Timebase->DownCounter[window].EndValue = value;
+      |   ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1659): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1659 |   return Timebase->DownCounter[window].PeriodValue;
+      |          ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1665): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1665 |     Timebase->DownCounter[window].PeriodValue = 0;
+      |     ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1667): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1667 |     Timebase->DownCounter[window].PeriodValue = value;
+      |     ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1673): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1673 |   return Timebase->DownCounter[window].Status.PeriodFlag;
+      |          ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1678): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1678 |   Timebase->DownCounter[window].Status.PeriodFlag = FLAG_STATE_SET;
+      |   ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1683): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1683 |   Timebase->DownCounter[window].Status.PeriodFlag = FLAG_STATE_RESET;
+      |   ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1687): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1687 |   return Timebase->DownCounter[window].ReloadValue;
+      |          ^~~~~~~~~~~~~~~~~~~~~
+Timebase.c(1691): warning: unsafe buffer access [-Wunsafe-buffer-usage]
+ 1691 |   Timebase->DownCounter[window].ReloadValue = value;
+      |   ^~~~~~~~~~~~~~~~~~~~~
+57 warnings generated.
+compiling Timebase.c...
+linking...
+Program Size: Code=13744 RO-data=856 RW-data=12 ZI-data=2564  
+".\Objects\datasheet read learn.axf" - 0 Error(s), 139 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                http://www.keil.com/pack/ARM.CMSIS.5.9.0.pack
+                ARM::CMSIS@5.9.0
+                CMSIS (Common Microcontroller Software Interface Standard)
+   * Component: CORE Version: 5.6.0
+
+Package Vendor: Keil
+                https://www.keil.com/pack/Keil.STM32G0xx_DFP.1.5.0.pack
+                Keil::STM32G0xx_DFP@1.5.0
+                STMicroelectronics STM32G0 Series Device Support
+   * Component: Startup Version: 1.4.2
+
+<h2>Collection of Component include folders:</h2>
+  ./RTE/_stm32g030f6p6
+  C:/Users/WALTON/AppData/Local/Arm/Packs/ARM/CMSIS/5.9.0/CMSIS/Core/Include
+  C:/Users/WALTON/AppData/Local/Arm/Packs/Keil/STM32G0xx_DFP/1.5.0/Drivers/CMSIS/Device/ST/STM32G0xx/Include
+
+<h2>Collection of Component Files used:</h2>
+
+   * Component: ARM::CMSIS:CORE@5.6.0
+
+   * Component: Keil::Device:Startup@1.4.2
+      Include file:  Drivers/CMSIS/Device/ST/STM32G0xx/Include/stm32g0xx.h
+      Source file:   MDK/Device/Source/ARM/STM32G0x0_SB_OPT.s
+      Source file:   Drivers/CMSIS/Device/ST/STM32G0xx/Source/Templates/arm/startup_stm32g030xx.s
+      Source file:   MDK/Device/Source/ARM/STM32G0x0_DB_OPT.s
+      Source file:   Drivers/CMSIS/Device/ST/STM32G0xx/Source/Templates/system_stm32g0xx.c
+Build Time Elapsed:  00:00:02
+</pre>
+</body>
+</html>

@@ -1,0 +1,11 @@
+--cpu Cortex-M0+
+".\objects\main.o"
+".\objects\gpio.o"
+".\objects\iirlpf.o"
+".\objects\timebase.o"
+".\objects\startup_stm32g030xx.o"
+".\objects\system_stm32g0xx.o"
+--strict --scatter ".\Objects\datasheet read learn.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list ".\Listings\datasheet read learn.map" -o ".\Objects\datasheet read learn.axf"
